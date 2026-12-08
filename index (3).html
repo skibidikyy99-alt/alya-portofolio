@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alya Dwiyani — Personal Portfolio</title>
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastelPink: '#F6DCE5',
+            pastelPinkDeep: '#E8B8CA',
+            softYellow: '#FFF1BE',
+            softYellowDeep: '#F5DE8C',
+            cream: '#FFFCF8',
+            ink: '#262124',
+            muted: '#6E6268',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(177, 118, 140, 0.16)',
+            card: '0 12px 35px -10px rgba(38, 33, 36, 0.06)',
+            float: '0 25px 60px -12px rgba(214, 155, 177, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Animations & Decorative Utilities */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(3deg);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(12px) rotate(-3deg);
+      }
+    }
+
+    @keyframes pulseBlob {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 8.5s ease-in-out infinite;
+    }
+
+    .animate-pulse-blob {
+      animation: pulseBlob 9s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal State */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Mesh Gradient */
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(246, 220, 229, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(255, 241, 190, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 75% 85%, rgba(246, 220, 229, 0.6) 0%, transparent 45%),
+        linear-gradient(180deg, #FFFCF8 0%, #FFFFFF 100%);
+    }
+
+    /* Contact Section Gradient */
+    .contact-gradient {
+      background:
+        radial-gradient(circle at 15% 25%, rgba(246, 220, 229, 0.95) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(255, 241, 190, 0.95) 0%, transparent 55%),
+        linear-gradient(135deg, #FFF8FA 0%, #FFFDF5 50%, #FFFCF8 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased selection:bg-pastelPink selection:text-ink overflow-x-hidden">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-cream/80 backdrop-blur-md border-b border-pastelPink/40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="group flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-pastelPink to-softYellow flex items-center justify-center font-serif italic font-bold text-ink text-lg shadow-sm group-hover:scale-105 transition-transform">
+          A
+        </span>
+        <span class="font-serif text-lg sm:text-xl font-semibold tracking-tight text-ink">
+          Alya<span class="italic font-normal text-muted">Dwiyani</span>
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 lg:gap-9 text-sm font-medium text-muted">
+        <a href="#home" class="nav-link hover:text-ink transition-colors py-1 relative">Home</a>
+        <a href="#about" class="nav-link hover:text-ink transition-colors py-1 relative">About</a>
+        <a href="#skills" class="nav-link hover:text-ink transition-colors py-1 relative">Skills</a>
+        <a href="#journey" class="nav-link hover:text-ink transition-colors py-1 relative">Journey</a>
+        <a href="#projects" class="nav-link hover:text-ink transition-colors py-1 relative">Projects</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-ink text-white hover:bg-ink/90 transition-all shadow-sm hover:-translate-y-0.5">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Buka Menu Navigasi"
+        aria-expanded="false"
+        class="md:hidden w-11 h-11 rounded-2xl bg-white border border-pastelPink/60 flex flex-col items-center justify-center gap-1.5 shadow-sm active:scale-95 transition"
+      >
+        <span id="bar-1" class="w-5 h-0.5 bg-ink rounded-full transition-all duration-300"></span>
+        <span id="bar-2" class="w-5 h-0.5 bg-ink rounded-full transition-all duration-300"></span>
+        <span id="bar-3" class="w-3.5 h-0.5 bg-ink rounded-full self-end mr-3 transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-lg border-b border-pastelPink/60 px-6 py-6 space-y-3 shadow-lg">
+      <a href="#home" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-base font-medium text-ink hover:bg-pastelPink/35 transition">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-base font-medium text-ink hover:bg-pastelPink/35 transition">About</a>
+      <a href="#skills" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-base font-medium text-ink hover:bg-pastelPink/35 transition">Skills</a>
+      <a href="#journey" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-base font-medium text-ink hover:bg-pastelPink/35 transition">Journey</a>
+      <a href="#projects" class="mobile-nav-link block py-2.5 px-4 rounded-xl text-base font-medium text-ink hover:bg-pastelPink/35 transition">Projects</a>
+      <a href="#contact" class="mobile-nav-link block py-3 px-4 rounded-2xl text-center text-base font-medium bg-gradient-to-r from-pastelPink to-softYellow text-ink shadow-sm mt-2">
+        Contact Me
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="hero-gradient relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <!-- Floating Decorative Shapes -->
+    <div class="pointer-events-none absolute -top-10 left-[8%] w-36 h-36 rounded-full bg-pastelPink/50 blur-2xl animate-pulse-blob"></div>
+    <div class="pointer-events-none absolute top-28 right-[10%] w-48 h-48 rounded-full bg-softYellow/60 blur-2xl animate-float-slow"></div>
+    <div class="pointer-events-none absolute bottom-10 left-[42%] w-24 h-24 rounded-[2rem] rotate-12 bg-pastelPink/45 blur-xl animate-float-reverse"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Column: Typography, Tagline & CTAs -->
+        <div class="lg:col-span-7 space-y-7 reveal is-visible">
+          <!-- Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-pastelPink/80 shadow-sm text-xs sm:text-sm font-medium text-muted">
+            <span class="w-2 h-2 rounded-full bg-pastelPinkDeep"></span>
+            Rekayasa Perangkat Lunak • SMKN 2 Cipatujah
+          </div>
+
+          <!-- Personal Name Typography -->
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-[0.25em] text-muted font-medium">
+              Personal Portfolio of
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
+              Alya <span class="italic font-normal text-ink/90 relative inline-block">
+                Dwiyani
+                <span class="absolute -bottom-1 left-0 w-full h-3 bg-softYellow/80 -z-10 rounded-full"></span>
+              </span>
+            </h1>
+          </div>
+
+          <!-- Required Main Tagline -->
+          <p class="font-serif italic text-xl sm:text-2xl text-ink/85 leading-snug border-l-2 border-pastelPinkDeep pl-4">
+            “A journey of Knowledge, Care &amp; Impact.”
+          </p>
+
+          <!-- Inspirational Short Description -->
+          <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+            Pelajar <strong class="text-ink font-semibold">XI RPL</strong> asal Tasikmalaya yang merangkai kode <span class="underline decoration-pastelPinkDeep decoration-2 underline-offset-4">HTML, CSS, &amp; JavaScript</span> dengan sentuhan desain estetis—menghadirkan pengalaman web yang hangat, fungsional, dan bermakna.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#journey"
+              class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-white text-sm sm:text-base font-medium shadow-soft hover:bg-ink/90 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              Explore My Journey
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/90 hover:bg-pastelPink/45 text-ink border border-pastelPink text-sm sm:text-base font-medium shadow-card hover:-translate-y-0.5 transition-all duration-300"
+            >
+              Get In Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Aesthetic Visual Illustration & Floating Elements -->
+        <div class="lg:col-span-5 relative flex justify-center items-center">
+          <div class="w-72 h-72 sm:w-88 sm:h-88 md:w-96 md:h-96 rounded-[3.5rem] bg-gradient-to-br from-pastelPink via-cream to-softYellow p-3 shadow-float relative">
+            <div class="w-full h-full rounded-[3rem] bg-white/95 backdrop-blur-sm border border-white flex flex-col justify-between p-6 sm:p-7 relative overflow-hidden">
+              <!-- Top Mini Header -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-pastelPinkDeep"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-softYellowDeep"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-pastelPink"></span>
+                </div>
+                <span class="text-[11px] font-medium tracking-wider uppercase text-muted">Web &amp; UI Craft</span>
+              </div>
+
+              <!-- Custom Aesthetic Vector Illustration -->
+              <div class="my-auto py-2 flex items-center justify-center">
+                <svg viewBox="0 0 260 200" class="w-full max-w-[240px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="135" cy="102" r="72" fill="#FFF1BE" fill-opacity="0.65" />
+                  <path d="M45 145C45 105 78 72 118 72C158 72 195 96 195 135C195 162 165 175 120 175C75 175 45 168 45 145Z" fill="#F6DCE5" fill-opacity="0.7" />
+                  <rect x="46" y="42" width="168" height="114" rx="16" fill="#FFFFFF" stroke="#262124" stroke-width="2" />
+                  <line x1="46" y1="64" x2="214" y2="64" stroke="#262124" stroke-width="1.5" />
+                  <circle cx="62" cy="53" r="3" fill="#E8B8CA" />
+                  <circle cx="73" cy="53" r="3" fill="#F5DE8C" />
+                  <circle cx="84" cy="53" r="3" fill="#262124" fill-opacity="0.25" />
+
+                  <rect x="62" y="78" width="64" height="62" rx="10" fill="#F6DCE5" />
+                  <circle cx="94" cy="103" r="13" fill="#FFF1BE" stroke="#262124" stroke-width="1.5" />
+                  <path d="M78 130C82 121 106 121 110 130" stroke="#262124" stroke-width="1.5" stroke-linecap="round" />
+
+                  <rect x="138" y="80" width="60" height="8" rx="4" fill="#262124" />
+                  <rect x="138" y="95" width="44" height="6" rx="3" fill="#E8B8CA" />
+                  <rect x="138" y="107" width="52" height="6" rx="3" fill="#F5DE8C" />
+                  <rect x="138" y="123" width="38" height="14" rx="7" fill="#262124" />
+
+                  <path d="M222 34L224.5 40.5L231 43L224.5 45.5L222 52L219.5 45.5L213 43L219.5 40.5L222 34Z" fill="#262124" />
+                  <circle cx="32" cy="86" r="5" fill="#F5DE8C" stroke="#262124" stroke-width="1.5" />
+                </svg>
+              </div>
+
+              <!-- Bottom Caption -->
+              <div class="pt-3 border-t border-pastelPink/40 flex items-center justify-between text-xs">
+                <span class="font-medium text-ink">Tasikmalaya • Est. 2010</span>
+                <span class="font-serif italic text-muted">Clean &amp; Aesthetic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Badge 1 -->
+          <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 border border-pastelPink/70 shadow-card absolute -top-3 -left-2 lg:-left-6 animate-float-slow">
+            <span class="w-8 h-8 rounded-xl bg-pastelPink/60 flex items-center justify-center font-serif italic font-bold text-ink">
+              &lt;/&gt;
+            </span>
+            <div>
+              <p class="text-[11px] text-muted leading-none">Focus</p>
+              <p class="text-xs font-semibold text-ink mt-1">HTML • CSS • JS</p>
+            </div>
+          </div>
+
+          <!-- Floating Badge 2 -->
+          <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 border border-softYellowDeep/70 shadow-card absolute -bottom-3 -right-2 lg:-right-4 animate-float-reverse">
+            <span class="w-8 h-8 rounded-xl bg-softYellow flex items-center justify-center text-ink text-sm">
+              ✦
+            </span>
+            <div>
+              <p class="text-[11px] text-muted leading-none">Daily Vibe</p>
+              <p class="text-xs font-semibold text-ink mt-1">Web &amp; TikTok Inspo</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ME ==================== -->
+  <section id="about" class="py-20 lg:py-28 bg-white relative">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 reveal">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-muted font-semibold">Editorial Profile</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mt-2">
+            About <span class="italic font-normal text-ink/85">Me</span>
+          </h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Perpaduan ketertarikan pada dunia pengembangan web, estetika visual, dan semangat belajar yang terus bertumbuh.
+        </p>
+      </div>
+
+      <!-- Asymmetric Editorial Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Column: Editorial Quote & Identity Card -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <blockquote class="p-7 sm:p-8 rounded-[2.5rem] bg-gradient-to-br from-pastelPink/40 via-cream to-softYellow/50 border border-pastelPink/60 shadow-soft font-serif italic text-lg sm:text-xl text-ink/90 leading-relaxed">
+            “Setiap baris kode dan detail visual adalah ruang berekspresi untuk menciptakan sesuatu yang rapi, hangat, dan bermanfaat.”
+            <footer class="mt-5 pt-4 border-t border-pastelPink/50 not-italic flex items-center justify-between">
+              <div>
+                <p class="font-serif font-semibold text-sm text-ink">Alya Dwiyani</p>
+                <p class="text-xs text-muted">Tasikmalaya, 24 • 2010</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/90 text-[11px] font-medium text-ink border border-pastelPink/60">
+                XI RPL
+              </span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Right Column: Narrative + Bio Cards -->
+        <div class="lg:col-span-7 space-y-8 reveal">
+          <div class="space-y-4">
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug">
+              Halo, saya <span class="italic font-normal">Alya Dwiyani</span> — pelajar RPL yang gemar meracik tampilan website penuh karakter.
+            </h3>
+            <p class="text-base text-muted leading-relaxed">
+              Lahir di <strong class="text-ink font-medium">Tasikmalaya pada 24 (tahun 2010)</strong>, saya saat ini menempuh pendidikan di <strong class="text-ink font-medium">SMKN 2 Cipatujah</strong> jurusan <strong class="text-ink font-medium">Rekayasa Perangkat Lunak (RPL)</strong> di kelas <strong class="text-ink font-medium">XI RPL</strong>. Di sekolah kejuruan ini, saya mulai mendalami bagaimana sebuah ide sederhana dapat diwujudkan menjadi halaman web interaktif.
+            </p>
+            <p class="text-base text-muted leading-relaxed">
+              Di waktu luang, hobi saya adalah <strong class="text-ink font-medium">membuat website</strong> serta <strong class="text-ink font-medium">scroll TikTok</strong> untuk menemukan inspirasi desain antarmuka, tren visual terbaru, dan ide-ide kreatif yang bisa saya terapkan ke proyek pribadi.
+            </p>
+          </div>
+
+          <!-- Divider -->
+          <div class="h-px bg-gradient-to-r from-pastelPink via-softYellow to-transparent"></div>
+
+          <!-- Bio Highlights Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-cream border border-pastelPink/50 hover:border-pastelPinkDeep transition-colors">
+              <span class="text-xs uppercase tracking-wider text-muted font-medium">Asal &amp; Kelahiran</span>
+              <p class="font-serif text-lg font-semibold text-ink mt-1">Tasikmalaya, 24 • 2010</p>
+              <p class="text-xs text-muted mt-1">Jawa Barat, Indonesia</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream border border-softYellowDeep/60 hover:border-softYellowDeep transition-colors">
+              <span class="text-xs uppercase tracking-wider text-muted font-medium">Pendidikan</span>
+              <p class="font-serif text-lg font-semibold text-ink mt-1">SMKN 2 Cipatujah</p>
+              <p class="text-xs text-muted mt-1">Kelas XI — Rekayasa Perangkat Lunak</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream border border-softYellowDeep/60 hover:border-softYellowDeep transition-colors">
+              <span class="text-xs uppercase tracking-wider text-muted font-medium">Minat Utama</span>
+              <p class="font-serif text-lg font-semibold text-ink mt-1">Web Design &amp; Frontend</p>
+              <p class="text-xs text-muted mt-1">Membangun antarmuka estetis &amp; responsif</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream border border-pastelPink/50 hover:border-pastelPinkDeep transition-colors">
+              <span class="text-xs uppercase tracking-wider text-muted font-medium">Hobi &amp; Eksplorasi</span>
+              <p class="font-serif text-lg font-semibold text-ink mt-1">Coding Web &amp; Scroll TikTok</p>
+              <p class="text-xs text-muted mt-1">Mencari referensi kreatif &amp; micro-trends</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="py-20 lg:py-28 bg-cream relative overflow-hidden">
+    <div class="pointer-events-none absolute top-12 right-0 w-72 h-72 rounded-full bg-pastelPink/35 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-12 left-0 w-72 h-72 rounded-full bg-softYellow/45 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs uppercase tracking-[0.22em] text-muted font-semibold">Core Toolkit</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mt-2">
+          Skills &amp; <span class="italic font-normal">Capabilities</span>
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed">
+          Fondasi pengembangan web frontend yang saya pelajari dan kembangkan secara konsisten di jurusan Rekayasa Perangkat Lunak.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+        <!-- Skill 1: HTML -->
+        <article class="group p-8 rounded-[2rem] bg-white border border-pastelPink/60 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-pastelPink/60 flex items-center justify-center font-serif font-bold text-xl text-ink group-hover:scale-105 transition-transform">
+              HTML
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cream text-xs font-semibold text-ink border border-pastelPink">90%</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Semantic HTML5</h3>
+          <p class="text-sm text-muted mt-2.5 leading-relaxed">
+            Menyusun kerangka halaman web yang terstruktur rapi, ramah aksesibilitas, dan mudah dipahami untuk berbagai kebutuhan proyek.
+          </p>
+          <div class="mt-6">
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+              <div class="h-full w-[90%] rounded-full bg-gradient-to-r from-pastelPinkDeep to-softYellowDeep"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Skill 2: CSS -->
+        <article class="group p-8 rounded-[2rem] bg-white border border-softYellowDeep/70 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-softYellow flex items-center justify-center font-serif font-bold text-xl text-ink group-hover:scale-105 transition-transform">
+              CSS
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cream text-xs font-semibold text-ink border border-softYellowDeep">88%</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Modern CSS &amp; Tailwind</h3>
+          <p class="text-sm text-muted mt-2.5 leading-relaxed">
+            Merancang tata letak responsif menggunakan Flexbox, Grid, palet warna lembut, animasi halus, serta utility-first Tailwind CSS.
+          </p>
+          <div class="mt-6">
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+              <div class="h-full w-[88%] rounded-full bg-gradient-to-r from-softYellowDeep to-pastelPinkDeep"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Skill 3: JavaScript -->
+        <article class="group p-8 rounded-[2rem] bg-white border border-pastelPink/60 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 reveal">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pastelPink/70 to-softYellow/80 flex items-center justify-center font-serif font-bold text-xl text-ink group-hover:scale-105 transition-transform">
+              JS
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cream text-xs font-semibold text-ink border border-pastelPink">80%</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Interactive JavaScript</h3>
+          <p class="text-sm text-muted mt-2.5 leading-relaxed">
+            Menghidupkan halaman web dengan manipulasi DOM, navigasi dinamis, validasi form, dan efek interaktif yang menyenangkan pengguna.
+          </p>
+          <div class="mt-6">
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+              <div class="h-full w-[80%] rounded-full bg-gradient-to-r from-pastelPinkDeep to-softYellowDeep"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JOURNEY SECTION ==================== -->
+  <section id="journey" class="py-20 lg:py-28 bg-white relative">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs uppercase tracking-[0.22em] text-muted font-semibold">Milestones &amp; Growth</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mt-2">
+          My Learning <span class="italic font-normal">Journey</span>
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-4">
+          Langkah demi langkah perjalanan saya mengenal dunia teknologi, desain antarmuka, dan pemrograman web.
+        </p>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="relative border-l-2 border-pastelPink ml-4 sm:ml-8 space-y-10">
+        <!-- Item 1 -->
+        <div class="relative pl-8 sm:pl-12 reveal">
+          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-pastelPinkDeep border-4 border-white shadow-sm"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-pastelPink/50 shadow-card">
+            <span class="inline-block px-3 py-1 rounded-full bg-pastelPink/50 text-xs font-semibold text-ink mb-3">
+              2024 — Awal Langkah di RPL
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">
+              Masuk Jurusan Rekayasa Perangkat Lunak
+            </h3>
+            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+              Memulai pendidikan kejuruan di <strong class="text-ink font-medium">SMKN 2 Cipatujah</strong>. Mengenal logika pemrograman dasar, struktur dokumen HTML, serta cara kerja website dari nol.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-8 sm:pl-12 reveal">
+          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-softYellowDeep border-4 border-white shadow-sm"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-softYellowDeep/60 shadow-card">
+            <span class="inline-block px-3 py-1 rounded-full bg-softYellow text-xs font-semibold text-ink mb-3">
+              2025 — Eksplorasi Desain &amp; Styling
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">
+              Mendalami CSS Modern &amp; UI Estetis
+            </h3>
+            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+              Mulai terinspirasi oleh berbagai referensi desain digital dan tren kreatif di TikTok, lalu menerapkannya menggunakan CSS Flexbox, Grid, dan tipografi editorial untuk membuat halaman web lebih hidup.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-8 sm:pl-12 reveal">
+          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-ink border-4 border-white shadow-sm"></span>
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-pastelPink/35 via-cream to-softYellow/45 border border-pastelPink/60 shadow-card">
+            <span class="inline-block px-3 py-1 rounded-full bg-white text-xs font-semibold text-ink mb-3 shadow-sm">
+              2026 — Kelas XI RPL
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">
+              Membangun Proyek Web Interaktif &amp; Portofolio
+            </h3>
+            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+              Menggabungkan HTML, CSS, dan JavaScript untuk membangun website portofolio serta proyek latihan sekolah yang responsif, rapi, dan mencerminkan karakter pribadi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-20 lg:py-28 bg-cream relative">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 reveal">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-muted font-semibold">Selected Works</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mt-2">
+            Featured <span class="italic font-normal">Projects</span>
+          </h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Kumpulan karya latihan dan eksplorasi desain web yang dibuat dengan perhatian pada detail visual dan kenyamanan pengguna.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <article class="group rounded-[2rem] bg-white border border-pastelPink/60 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col reveal">
+          <div class="h-48 bg-gradient-to-br from-pastelPink via-cream to-softYellow p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-ink">Portfolio Web</span>
+              <span class="font-serif italic text-xs text-ink/70">01</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm group-hover:scale-[1.03] transition-transform">
+              <p class="font-serif font-semibold text-sm text-ink">Personal Editorial Portfolio</p>
+              <p class="text-xs text-muted mt-0.5">Pastel Aesthetic &amp; Smooth UI</p>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ink">Alya Personal Website</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">
+                Website portofolio pribadi bertema editorial dengan palet pastel pink dan soft yellow yang responsif di perangkat mobile maupun desktop.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-pastelPink/40">
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">HTML5</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">Tailwind CSS</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="group rounded-[2rem] bg-white border border-softYellowDeep/70 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col reveal">
+          <div class="h-48 bg-gradient-to-br from-softYellow via-cream to-pastelPink/70 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-ink">School Task</span>
+              <span class="font-serif italic text-xs text-ink/70">02</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm group-hover:scale-[1.03] transition-transform">
+              <p class="font-serif font-semibold text-sm text-ink">Class XI RPL Digital Board</p>
+              <p class="text-xs text-muted mt-0.5">Jadwal &amp; Informasi Kelas</p>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ink">Web Profil Kelas XI RPL</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">
+                Halaman informasi kelas interaktif yang menampilkan jadwal pelajaran, daftar anggota, dan galeri kegiatan belajar di SMKN 2 Cipatujah.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-softYellowDeep/50">
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">HTML</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">CSS Grid</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">DOM JS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group rounded-[2rem] bg-white border border-pastelPink/60 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col reveal">
+          <div class="h-48 bg-gradient-to-br from-pastelPink/80 via-softYellow/60 to-cream p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-ink">Mini App</span>
+              <span class="font-serif italic text-xs text-ink/70">03</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-white shadow-sm group-hover:scale-[1.03] transition-transform">
+              <p class="font-serif font-semibold text-sm text-ink">Daily Mood &amp; Study Planner</p>
+              <p class="text-xs text-muted mt-0.5">Interactive To-Do List</p>
+            </div>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-ink">Aesthetic To-Do &amp; Notes</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">
+                Aplikasi catatan harian ringan berbasis browser untuk mencatat tugas sekolah dan ide desain dengan penyimpanan lokal.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-pastelPink/40">
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">HTML</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">CSS</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-xs font-medium text-ink">LocalStorage</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="contact-gradient py-20 lg:py-28 relative border-t border-pastelPink/50">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="rounded-[2.5rem] bg-white/90 backdrop-blur-md border border-white shadow-float p-8 sm:p-12 lg:p-14 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Info -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pastelPink/60 text-xs font-semibold text-ink">
+              Let’s Connect
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">
+              Mari Terhubung &amp; <span class="italic font-normal">Berkolaborasi</span>
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Punya saran proyek web, ingin berdiskusi seputar belajar HTML/CSS/JS, atau sekadar menyapa? Jangan ragu untuk mengirim pesan!
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm">
+              <div class="flex items-center gap-3 text-ink">
+                <span class="w-9 h-9 rounded-full bg-pastelPink/50 flex items-center justify-center font-serif font-bold">📍</span>
+                <span>Tasikmalaya, Jawa Barat — SMKN 2 Cipatujah</span>
+              </div>
+              <div class="flex items-center gap-3 text-ink">
+                <span class="w-9 h-9 rounded-full bg-softYellow flex items-center justify-center font-serif font-bold">✉️</span>
+                <span>alyadwiyani.rpl@example.com</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Form -->
+          <div class="lg:col-span-6">
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Nama Kamu</label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  required
+                  placeholder="Contoh: Rina Amelia"
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelPink/70 text-sm text-ink focus:outline-none focus:border-ink transition"
+                />
+              </div>
+
+              <div>
+                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email</label>
+                <input
+                  id="sender-email"
+                  type="email"
+                  required
+                  placeholder="nama@email.com"
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelPink/70 text-sm text-ink focus:outline-none focus:border-ink transition"
+                />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Pesan</label>
+                <textarea
+                  id="sender-message"
+                  rows="3"
+                  required
+                  placeholder="Tulis pesan hangatmu di sini..."
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-pastelPink/70 text-sm text-ink focus:outline-none focus:border-ink transition resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-full bg-ink text-white text-sm font-medium hover:bg-ink/90 transition shadow-soft active:scale-[0.99]"
+              >
+                Kirim Pesan ✨
+              </button>
+
+              <p id="form-feedback" class="hidden text-center text-xs font-medium text-ink bg-softYellow/80 py-2.5 px-4 rounded-xl">
+                Terima kasih! Pesanmu sudah terkirim ke Alya.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-pastelPink/40 py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p class="font-serif italic text-sm text-ink">
+        Alya Dwiyani — “A journey of Knowledge, Care &amp; Impact.”
+      </p>
+      <p>© 2026 Alya Dwiyani • XI RPL SMKN 2 Cipatujah</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const bar3 = document.getElementById('bar-3');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+
+      if (isHidden) {
+        bar1.classList.add('rotate-45', 'translate-y-2');
+        bar2.classList.add('opacity-0');
+        bar3.classList.add('-rotate-45', '-translate-y-2', 'w-5');
+      } else {
+        bar1.classList.remove('rotate-45', 'translate-y-2');
+        bar2.classList.remove('opacity-0');
+        bar3.classList.remove('-rotate-45', '-translate-y-2', 'w-5');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 2. Scroll Reveal Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 3. Navbar Shadow on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('shadow-sm');
+      } else {
+        navbar.classList.remove('shadow-sm');
+      }
+    });
+
+    // 4. Interactive Contact Form Feedback
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      formFeedback.textContent = `Terima kasih, ${name || 'Teman'}! Pesanmu sudah tercatat ✨`;
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
